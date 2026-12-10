@@ -1,0 +1,22 @@
+.env
+
+
+
+
+# Go
+/bin/
+/dist/
+*.test
+*.out
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+
+# Logs
+*.log
+# Never commit browser session exports
+browser/tmp/

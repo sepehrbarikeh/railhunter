@@ -1,0 +1,87 @@
+name: railhunter
+
+services:
+  browser:
+    restart: unless-stopped
+    build: ./browser
+    init: true
+    shm_size: "1gb"
+    mem_limit: 3g
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - fetch('http://127.0.0.1:3100/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    environment:
+      BROWSER_SERVICE_TOKEN: ${BROWSER_SERVICE_TOKEN:?Set BROWSER_SERVICE_TOKEN in .env}
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: railhunter
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: railhunter
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U railhunter -d railhunter"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  railhunter:
+    restart: unless-stopped
+    build:
+      context: ./back-end
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgres://railhunter:${POSTGRES_PASSWORD_URLENCODED:?Set POSTGRES_PASSWORD_URLENCODED in .env}@postgres:5432/railhunter?sslmode=disable
+      BROWSER_SERVICE_URL: http://browser:3100
+    depends_on:
+      postgres:
+        condition: service_healthy
+      browser:
+        condition: service_healthy
+    expose:
+      - "8080"
+
+  web:
+    restart: unless-stopped
+    build: ./front-end
+    environment:
+      API_URL: http://railhunter:8080
+    depends_on:
+      - railhunter
+    expose:
+      - "3000"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      - web
+
+volumes:
+  postgres_data:
+  caddy_data:
+
+networks:
+  default:
+    driver: bridge
+    driver_opts:
+      com.docker.network.driver.mtu: "1400"

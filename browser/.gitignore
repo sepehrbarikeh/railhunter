@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.env
+
+# Local Playwright/session exports contain credentials
+tmp/

@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+/*
+ * RailHunter · "Daylight" theme: light, low-contrast teal on soft white.
+ * The default Tailwind palette is re-mapped so every existing utility (text-slate-500, bg-red-50, …)
+ * lands on this calm light look.
+ */
+@theme {
+  --font-sans: var(--font-vazir), "Vazirmatn", Tahoma, system-ui, sans-serif;
+
+  --color-brand: #0d8a99;
+  --color-ink: #11262f;
+  --color-panel: #ffffff;
+  --color-panel-2: #f1f7f9;
+  --color-line: rgb(15 118 130 / .14);
+
+  --color-slate-50: #f4f9fa;
+  --color-slate-100: #e9f2f5;
+  --color-slate-200: #d6e5ea;
+  --color-slate-300: #b6ccd5;
+  --color-slate-400: #89a4b1;
+  --color-slate-500: #5f7d8b;
+  --color-slate-600: #476572;
+  --color-slate-700: #33505c;
+  --color-slate-800: #1f3a45;
+  --color-slate-900: #11262f;
+  --color-slate-950: #0a1a21;
+
+  --color-indigo-50: #e6f6f8;
+  --color-indigo-100: #cdeef2;
+  --color-indigo-200: #9fe0e7;
+  --color-indigo-300: #62c8d3;
+  --color-indigo-400: #2fb0bf;
+  --color-indigo-500: #0f9bb0;
+  --color-indigo-600: #0d8a99;
+  --color-indigo-700: #0b6f7c;
+
+  --color-red-50: #fff1f2;
+  --color-red-100: #ffe0e3;
+  --color-red-200: #fdc0c7;
+  --color-red-500: #ef4458;
+  --color-red-600: #dc2a42;
+  --color-red-700: #b4172f;
+  --color-red-900: #7a1223;
+
+  --color-emerald-50: #e8f8ef;
+  --color-emerald-100: #cff0de;
+  --color-emerald-200: #a1e1bf;
+  --color-emerald-500: #1fb866;
+  --color-emerald-600: #14994f;
+  --color-emerald-700: #0f7a40;
+  --color-emerald-900: #0a4d29;
+
+  --color-amber-50: #fff8e6;
+  --color-amber-100: #feefc2;
+  --color-amber-200: #fbdf8a;
+  --color-amber-300: #f6cb52;
+  --color-amber-500: #e9a30c;
+  --color-amber-600: #c98505;
+  --color-amber-700: #9e6504;
+  --color-amber-900: #5f3c03;
+
+  --color-orange-50: #fff3e8;
+  --color-orange-100: #ffe3cc;
+  --color-orange-200: #fdc89b;
+  --color-orange-600: #d9660a;
+  --color-orange-700: #b04f06;
+
+  --color-sky-50: #e8f5fd;
+  --color-sky-100: #d1ebfa;
+  --color-sky-200: #a6d8f4;
+  --color-sky-500: #1b9be0;
+  --color-sky-600: #0f82c2;
+  --color-sky-700: #0b659a;
+
+  --color-violet-50: #eef2ff;
+  --color-violet-100: #dfe6ff;
+  --color-violet-200: #c3cfff;
+  --color-violet-500: #4f7cf0;
+  --color-violet-600: #3b64d8;
+  --color-violet-700: #2c4cb0;
+
+  --shadow-soft: 0 1px 2px rgb(15 70 85 / .06), 0 10px 28px -14px rgb(15 70 85 / .18);
+  --shadow-lift: 0 2px 4px rgb(15 70 85 / .06), 0 24px 56px -20px rgb(15 70 85 / .28);
+  --animate-pop: pop .22s cubic-bezier(.2, .9, .3, 1.2);
+  --animate-fade: fade .18s ease-out;
+  --animate-rise: rise .28s cubic-bezier(.2, .8, .2, 1);
+}
+
+:root { color-scheme: light; }
+html { font-feature-settings: "ss01" 0; -webkit-text-size-adjust: 100%; background: #f4f9fa; }
+body {
+  font-family: var(--font-sans);
+  color: #1f3a45;
+  min-height: 100vh;
+  background-color: #f4f9fa;
+  background-image:
+    radial-gradient(900px 520px at 90% -10%, rgb(34 199 214 / .16), transparent 62%),
+    radial-gradient(760px 520px at 2% 108%, rgb(56 189 248 / .11), transparent 60%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: rgb(34 199 214 / .35); color: #0a1a21; }
+button, [role="button"], a { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid #0f9bb0; outline-offset: 2px; border-radius: 10px; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #b6ccd5; border-radius: 9999px; border: 2px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: #89a4b1; background-clip: content-box; border: 2px solid transparent; }
+
+select, option { color-scheme: light; }
+option { background: #fff; color: #1f3a45; }
+input[type="date"], input[type="time"] { color-scheme: light; }
+
+@keyframes pop { from { opacity: 0; transform: translateY(12px) scale(.96) } to { opacity: 1; transform: none } }
+@keyframes fade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+@keyframes float { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+@keyframes shimmer { to { background-position: -200% 0 } }
+@keyframes drawline { from { stroke-dashoffset: var(--len, 400) } to { stroke-dashoffset: 0 } }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgb(31 184 102 / .5) } 100% { box-shadow: 0 0 0 9px rgb(31 184 102 / 0) } }
+@keyframes streak { from { transform: translateX(-30%) } to { transform: translateX(30%) } }
+.float { animation: float 5s ease-in-out infinite; }
+.skeleton { background: linear-gradient(100deg, #e9f2f5 30%, #d6e5ea 50%, #e9f2f5 70%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+.spark-line { stroke-dasharray: var(--len, 400); animation: drawline 1.4s ease-out both; }
+.dot-live { animation: pulse-ring 1.8s ease-out infinite; }
+
+/* ---- surfaces ---- */
+.glass {
+  position: relative;
+  border: 1px solid rgb(15 118 130 / .13);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(15 70 85 / .05), 0 14px 36px -20px rgb(15 70 85 / .22);
+}
+.glass-flat {
+  border: 1px solid rgb(15 118 130 / .12);
+  border-radius: 16px;
+  background: #f4f9fa;
+}
+
+.range { -webkit-appearance: none; appearance: none; width: 100%; height: 8px; border-radius: 9999px; outline: none; cursor: pointer; background: linear-gradient(to left, #0f9bb0 var(--p, 0%), #d6e5ea var(--p, 0%)); }
+.range::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 4px solid #0f9bb0; box-shadow: 0 2px 8px rgb(15 155 176 / .45); transition: transform .15s; }
+.range::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 4px solid #0f9bb0; box-shadow: 0 2px 8px rgb(15 155 176 / .45); }
+.range:active::-webkit-slider-thumb { transform: scale(1.15); }
+.range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgb(15 155 176 / .25); }
+
+/* sonner: follow the app font and the light surface */
+[data-sonner-toaster] { font-family: var(--font-sans) !important; }
+[data-sonner-toast] { background: #fff !important; border: 1px solid rgb(15 118 130 / .2) !important; color: #1f3a45 !important; }
+
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "RailHunter Raja Handoff",
+  "version": "1.0.0",
+  "description": "Transfers a target-specific Raja reservation session from RailHunter to Chrome.",
+  "permissions": ["cookies", "tabs", "scripting"],
+  "host_permissions": [
+    "https://www.raja.ir/*",
+    "https://raja.ir/*",
+    "https://hostservice.raja.ir/*",
+    "http://localhost:3000/*",
+    "http://127.0.0.1:3000/*"
+  ],
+  "content_scripts": [{
+    "matches": ["http://localhost:3000/*", "http://127.0.0.1:3000/*"],
+    "js": ["content.js"],
+    "run_at": "document_start"
+  }],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "RailHunter Raja Handoff" }
+}

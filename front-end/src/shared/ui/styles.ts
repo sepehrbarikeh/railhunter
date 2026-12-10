@@ -1,0 +1,6 @@
+export const inp = "w-full rounded-xl border border-indigo-300/15 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-indigo-300/30 focus:border-indigo-400/70 focus:ring-4 focus:ring-indigo-500/20";
+export const btn = "inline-flex items-center justify-center gap-2 rounded-xl bg-linear-to-l from-[#0d8a99] to-[#14a6ba] px-4 py-2.5 text-sm font-bold text-[#fff] shadow-[0_8px_24px_-8px_rgb(15_155_191/.8)] transition hover:brightness-110 hover:shadow-[0_10px_30px_-6px_rgb(15_155_191/.9)] active:scale-[.97] disabled:pointer-events-none disabled:opacity-50";
+export const btn2 = "inline-flex items-center justify-center gap-1.5 rounded-xl border border-indigo-300/20 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-indigo-300/40 hover:bg-white/[.08] active:scale-[.97] disabled:pointer-events-none disabled:opacity-50";
+export const btnDanger = "inline-flex items-center justify-center gap-2 rounded-xl bg-linear-to-l from-[#e11d48] to-[#f43f5e] px-4 py-2.5 text-sm font-bold text-[#fff] shadow-[0_8px_24px_-8px_rgb(244_63_94/.7)] transition hover:brightness-110 active:scale-[.97] disabled:pointer-events-none disabled:opacity-50";
+export const card = "glass";
+export const th = "px-4 py-3 text-start text-xs font-semibold text-slate-500";
